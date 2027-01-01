@@ -34,6 +34,9 @@
         <button class="pill-btn" id="btnBgMusic" type="button" aria-pressed="false" title="Bật/Tắt nhạc nền êm dịu">
           <span id="musicIcon">🎵</span> <span class="hide-sm">Nhạc nền: Tắt</span>
         </button>
+        <button class="pill-btn" id="btnOpenQr" type="button" title="Mở mã QR để quét trên điện thoại hoặc tải ảnh QR">
+          📱 <span>Mã QR</span>
+        </button>
         <button class="pill-btn" id="btnOpenScript" type="button" title="Xem kịch bản chi tiết & gợi ý thiết kế Canva">
           📋 <span>Kịch bản &amp; Canva</span>
         </button>
@@ -137,6 +140,31 @@
           ⬇️ Tải file Word Kịch bản (.docx)
         </a>
         <button class="pill-btn" id="btnCloseModalBottom" type="button">Đóng cửa sổ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MÃ QR CHIA SẺ SÁCH LẬT -->
+  <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-box" style="max-width:860px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="qrModalTitle">📱 Mã QR Chia Sẻ Kệ Sách Lật Điện Tử</h2>
+          <p>Phụ huynh hoặc giáo viên dùng Camera / Zalo quét mã để mở ngay trên điện thoại hoặc tải ảnh QR chèn vào giáo án, SKKN</p>
+        </div>
+        <button class="modal-close" id="btnCloseQr" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="qrModalBody" style="text-align:center;">
+        <div class="qr-showcase-grid" id="qrShowcaseGrid"></div>
+      </div>
+      <div class="modal-footer">
+        <a class="pill-btn pill-accent" href="./assets/qr/The-QR-Ke-Sach-Tong-Hop.png" download>
+          ⬇️ Tải Thẻ QR Kệ sách (.png)
+        </a>
+        <a class="pill-btn" href="./assets/qr/Bang-QR-5-Cuon-Sach-Tho.png" download>
+          ⬇️ Tải Bảng 6 Mã QR (.png)
+        </a>
+        <button class="pill-btn" id="btnCloseQrBottom" type="button">Đóng</button>
       </div>
     </div>
   </div>

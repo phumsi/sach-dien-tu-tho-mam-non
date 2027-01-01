@@ -544,5 +544,55 @@
     if (e.target === scriptModal) scriptModal.classList.add("hidden");
   });
 
+  // Modal Mã QR chia sẻ
+  const qrModal = document.getElementById("qrModal");
+  const btnOpenQr = document.getElementById("btnOpenQr");
+  const btnCloseQr = document.getElementById("btnCloseQr");
+  const btnCloseQrBottom = document.getElementById("btnCloseQrBottom");
+  const qrShowcaseGrid = document.getElementById("qrShowcaseGrid");
+
+  function renderQrModal() {
+    const items = [
+      { key: "all", title: "Kệ Sách Tổng Hợp (5 Bài Thơ)", sub: "Toàn bộ kệ sách 5–6 tuổi" },
+      ...books.map((b) => ({ key: b.id, title: `Thơ: ${b.title}`, sub: `${b.topic_num} – ${b.topic_name}` })),
+    ];
+    qrShowcaseGrid.innerHTML = items
+      .map(
+        (it) => `
+        <div class="qr-item-card">
+          <h4>${it.title}</h4>
+          <small>${it.sub}</small>
+          <img src="./assets/qr/qr_${it.key}.png" alt="Mã QR ${it.title}" />
+          <a class="copy-prompt-btn" href="./assets/qr/qr_${it.key}.png" download="QR-${it.key}.png" style="text-decoration:none;">
+            ⬇️ Tải mã QR này
+          </a>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  if (btnOpenQr) {
+    btnOpenQr.addEventListener("click", () => {
+      renderQrModal();
+      qrModal.classList.remove("hidden");
+    });
+    btnCloseQr.addEventListener("click", () => qrModal.classList.add("hidden"));
+    btnCloseQrBottom.addEventListener("click", () => qrModal.classList.add("hidden"));
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) qrModal.classList.add("hidden");
+    });
+  }
+
   renderShelf();
+
+  // Mở trực tiếp cuốn sách khi quét mã QR riêng (?book=b1..b5)
+  const params = new URLSearchParams(window.location.search);
+  const bookParam = params.get("book");
+  if (bookParam) {
+    const foundIdx = books.findIndex((b) => b.id === bookParam);
+    if (foundIdx >= 0) {
+      openBook(foundIdx);
+    }
+  }
 })();
