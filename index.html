@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kệ Sách Lật Điện Tử Thơ Mầm Non 5–6 Tuổi | Trường Mầm non 2/4</title>
+  <meta name="description" content="Bộ sách lật điện tử 5 bài thơ cho trẻ mẫu giáo 5–6 tuổi (Chủ đề 1–7) kèm giọng đọc nữ miền Nam diễn cảm, tranh minh họa riêng từng bài và câu hỏi tương tác cuối sách." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Hạt nắng & mây trang trí nhẹ nhàng -->
+  <div class="sky-decor" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <!-- Thanh đầu trang -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="btnHomeLogo" type="button" title="Về kệ sách chính">
+        <span class="brand-icon">📖</span>
+        <span class="brand-text">
+          <strong>Sách Lật Thơ Mầm Non 5–6 Tuổi</strong>
+          <small>Lớp MG 5–6 tuổi (2) • Trường Mầm non 2/4</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button class="pill-btn" id="btnBgMusic" type="button" aria-pressed="false" title="Bật/Tắt nhạc nền êm dịu">
+          <span id="musicIcon">🎵</span> <span class="hide-sm">Nhạc nền: Tắt</span>
+        </button>
+        <button class="pill-btn" id="btnOpenScript" type="button" title="Xem kịch bản chi tiết & gợi ý thiết kế Canva">
+          📋 <span>Kịch bản &amp; Canva</span>
+        </button>
+        <a class="pill-btn pill-accent" href="./Kich-ban-sach-dien-tu-5-bai-tho-5-6-tuoi.docx" download title="Tải file Word kịch bản đầy đủ">
+          ⬇️ <span class="hide-sm">Tải Kịch bản (.docx)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MÀN HÌNH 1: KỆ SÁCH TỔNG HỢP 5 BÀI THƠ -->
+  <main id="shelfView" class="shelf-view">
+    <section class="hero-banner">
+      <div class="hero-badge">✨ Học liệu số Làm quen Văn học • Phụ lục Chủ đề 1 – Chủ đề 7</div>
+      <h1>Kệ Sách Lật Điện Tử Thơ Cho Bé 5–6 Tuổi</h1>
+      <p>
+        Mỗi cuốn sách là một phong cảnh riêng tươi sáng, giọng cô giáo miền Nam đọc diễn cảm ấm áp, dịu ngọt
+        cùng 3 câu hỏi đàm thoại tương tác cuối sách giúp bé yêu thơ và học điều hay.
+      </p>
+      <div class="hero-meta">
+        <span>👩‍🏫 Giáo viên: <strong>Huỳnh Thị Ngọc Anh</strong></span>
+        <span>🏫 Trường Mầm non 2/4</span>
+        <span>🔊 Giọng đọc: <strong>Nữ miền Nam ấm áp</strong></span>
+      </div>
+    </section>
+
+    <section class="bookshelf-section" aria-label="Danh sách 5 cuốn sách thơ">
+      <div id="bookGrid" class="book-grid"></div>
+    </section>
+  </main>
+
+  <!-- MÀN HÌNH 2: TRÌNH ĐỌC SÁCH LẬT 3D (FLIPBOOK) -->
+  <section id="readerView" class="reader-view hidden" aria-live="polite">
+    <div class="reader-toolbar">
+      <button class="nav-back-btn" id="btnBackShelf" type="button">
+        ⬅️ Về kệ sách
+      </button>
+
+      <div class="reader-book-info">
+        <span id="readerTopicBadge" class="topic-chip">Chủ đề</span>
+        <h2 id="readerBookTitle">Tên bài thơ</h2>
+      </div>
+
+      <div class="reader-controls">
+        <button class="ctrl-btn" id="btnFontDown" type="button" title="Giảm cỡ chữ">A-</button>
+        <button class="ctrl-btn" id="btnFontUp" type="button" title="Tăng cỡ chữ cho Tivi lớp học">A+</button>
+        <button class="ctrl-btn" id="btnAutoPlay" type="button" aria-pressed="false" title="Tự động đọc và lật trang cả cuốn">
+          ▶️ <span id="autoPlayLabel">Tự động đọc</span>
+        </button>
+        <button class="ctrl-btn" id="btnFullscreen" type="button" title="Phóng toàn màn hình chiếu Tivi">⛶</button>
+      </div>
+    </div>
+
+    <!-- Khung sách lật 3D -->
+    <div class="stage-wrap">
+      <button class="page-arrow prev-arrow" id="btnPrevPage" type="button" aria-label="Trang trước">
+        ‹
+      </button>
+
+      <div class="book-frame" id="bookFrame">
+        <div class="book-spine" aria-hidden="true"></div>
+        <div class="page-card" id="pageCard">
+          <!-- Nội dung trang được render động tại đây -->
+        </div>
+      </div>
+
+      <button class="page-arrow next-arrow" id="btnNextPage" type="button" aria-label="Trang sau">
+        ›
+      </button>
+    </div>
+
+    <!-- Thanh điều khiển giọng đọc & chấm trang dưới chân sách -->
+    <div class="reader-footer">
+      <button class="voice-play-btn" id="btnReplayVoice" type="button">
+        🔊 <span id="voiceBtnText">Nghe cô đọc trang này</span>
+      </button>
+
+      <div class="page-dots" id="pageDots" role="tablist" aria-label="Chọn trang sách"></div>
+
+      <div class="page-counter" id="pageCounter">Trang 1 / 8</div>
+    </div>
+  </section>
+
+  <!-- MODAL XEM TRỌN BỘ KỊCH BẢN & PROMPT CANVA -->
+  <div id="scriptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">📋 Kịch Bản Sách Điện Tử 5 Bài Thơ (Mẫu giáo 5–6 tuổi)</h2>
+          <p>Trình bày chi tiết từng trang: Lời thơ cỡ chữ to • Gợi ý hình ảnh Canva • Âm thanh giọng nữ miền Nam • 3 câu hỏi cuối sách</p>
+        </div>
+        <button class="modal-close" id="btnCloseModal" type="button" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="modal-tabs" id="modalBookTabs"></div>
+
+      <div class="modal-body" id="modalScriptContent"></div>
+
+      <div class="modal-footer">
+        <a class="pill-btn pill-accent" href="./Kich-ban-sach-dien-tu-5-bai-tho-5-6-tuoi.docx" download>
+          ⬇️ Tải file Word Kịch bản (.docx)
+        </a>
+        <button class="pill-btn" id="btnCloseModalBottom" type="button">Đóng cửa sổ</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="voiceAudio" preload="auto"></audio>
+  <script src="./assets/books-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
